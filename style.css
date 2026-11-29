@@ -1,0 +1,78 @@
+/* Feuille de papier millimétré — thème clair */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  color: #2b2b2b;
+  background: #f4f1ea;
+}
+
+.calculator {
+  width: 300px;
+  padding: 18px 18px 22px;
+  background: #fffdf8;
+  border: 1px solid #d8d2c4;
+  border-radius: 3px;
+  box-shadow: 6px 6px 0 rgba(43, 43, 43, 0.07);
+}
+
+/* Pas de boîte : le nombre repose sur un trait pointillé */
+.display {
+  margin-bottom: 18px;
+  padding: 6px 2px 10px;
+  border-bottom: 1px dashed #cfc8b8;
+  font-size: 2.4rem;
+  text-align: right;
+  overflow: hidden;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+button {
+  height: 54px;
+  border: 1px solid #ddd6c6;
+  border-radius: 2px;
+  background: transparent;
+  color: #2b2b2b;
+  font-family: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+button:hover  { background: #f7f2e6; border-color: #b9b1a0; }
+button:active { background: #efe8d8; }
+
+/* Opérateurs : encre ambrée, pas de pavé plein */
+.op {
+  color: #b45309;
+  background: #fdf7ec;
+  border-color: #ecdcc2;
+  font-weight: 600;
+}
+.op:hover { background: #fbeed6; }
+
+/* C ± % : discrets */
+.clear { color: #9a9382; font-size: 0.95rem; }
+
+/* = : le seul élément plein */
+.equal {
+  grid-column: span 2;
+  background: #2b2b2b;
+  border-color: #2b2b2b;
+  color: #fffdf8;
+}
+.equal:hover  { background: #3d3d3d; }
+.equal:active { background: #1a1a1a; }
