@@ -6,9 +6,17 @@ let fresh = true;    // true = le prochain chiffre démarre un nouveau nombre
 
 const display = document.getElementById('display');
 
-// --- Affiche le nombre courant ---
+// --- Affiche le nombre courant ou l'expression ---
 function show() {
-  display.textContent = cur;
+  if (op === null && acc === null) {
+    display.textContent = cur;
+  } else if (fresh) {
+    // Opérateur pressé, en attente du prochain nombre
+    display.textContent = acc + " " + op + " ";
+  } else {
+    // En train de saisir : "5 + 3"
+    display.textContent = acc + " " + op + " " + cur;
+  }
 }
 
 // --- Les 4 opérations ---
